@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shipping Information</title>
+  <link rel="stylesheet" href="styles/style.css">
+</head>
+
+<body class="shipping-body">
+
+  <!-- SHIPPING FORM CONTAINER -->
+  <div class="ship-container">
+
+    <!-- CLOSE BUTTON -->
+    <a href="Temerario.html" class="close-btn">
+      ✖
+    </a>
+
+    <h1 class="ship-title">Shipping Information</h1>
+
+    <form id="shippingForm" class="ship-form">
+
+      <input type="text" placeholder="Full Name" required>
+      <input type="text" placeholder="Address" required>
+      <input type="text" placeholder="City" required>
+      <input type="text" placeholder="Postal Code" required>
+      <input type="text" placeholder="Contact Number" required>
+
+      <select required>
+        <option value="" disabled selected>Select Credit Card Type</option>
+        <option value="visa">Visa</option>
+        <option value="mastercard">Mastercard</option>
+        <option value="amex">American Express</option>
+        <option value="paypal">Paypal</option>
+      </select>
+
+      <input type="text" placeholder="Credit Card Number" maxlength="16" required>
+
+      <button type="submit" class="ship-submit">Submit</button>
+
+    </form>
+  </div>
+
+  <!-- MODAL POPUP -->
+  <div id="confirmationModal" class="modal hidden">
+    <div class="modal-box">
+      <p class="modal-text">
+        Your vehicle will be checked before delivery and is expected to arrive shortly.
+      </p>
+      <button id="okBtn" class="modal-btn">OK</button>
+    </div>
+  </div>
+
+  <script>
+  // Get elements
+  const form = document.getElementById('shippingForm');
+  const modal = document.getElementById('confirmationModal');
+  const okBtn = document.getElementById('okBtn');
+
+  // When the form is submitted
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();          // Prevent page reload
+    modal.classList.remove('hidden'); // Show modal
+    form.reset();                // Clear form fields
+  });
+
+  // When OK button is clicked in the modal
+  okBtn.addEventListener('click', () => {
+    window.location.href = 'products.html'; // Navigate to products.html
+  });
+</script>
+</body>
+</html>
